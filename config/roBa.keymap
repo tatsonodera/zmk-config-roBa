@@ -15,26 +15,81 @@
         tab {
             bindings = <&kp TAB>;
             key-positions = <11 12>;
+            require-prior-idle-ms = <125>;
         };
 
         shift_tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <12 13>;
+            require-prior-idle-ms = <125>;
         };
 
         muhennkann {
             bindings = <&to_layer_0 INT_MUHENKAN>;
             key-positions = <11 10>;
+            require-prior-idle-ms = <125>;
         };
 
         double_quotation {
             bindings = <&kp DOUBLE_QUOTES>;
             key-positions = <20 21>;
+            require-prior-idle-ms = <125>;
         };
 
         eq {
             bindings = <&kp EQUAL>;
             key-positions = <24 25>;
+            require-prior-idle-ms = <125>;
+        };
+
+        // ---- マウスクリック (レイヤー0限定) ----
+
+        left_click {
+            bindings = <&mkp MB1>;
+            key-positions = <18 19>;          // J + K
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+        };
+
+        right_click {
+            bindings = <&mkp MB2>;
+            key-positions = <17 19>;          // H + K
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+        };
+
+        middle_click {
+            bindings = <&mkp MB3>;
+            key-positions = <18 19 20>;       // J + K + L
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+        };
+
+        mouse_back {
+            bindings = <&mkp MB4>;
+            key-positions = <17 18>;          // H + J
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+        };
+
+        mouse_forward {
+            bindings = <&mkp MB5>;
+            key-positions = <19 20>;          // K + L
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
+        };
+
+        double_click {
+            bindings = <&dbl_click>;
+            key-positions = <17 20>;          // H + L
+            layers = <0>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <125>;
         };
     };
 
@@ -44,6 +99,15 @@
             #binding-cells = <1>;
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
+        };
+
+        dbl_click: dbl_click {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "DOUBLE_CLICK";
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&mkp MB1 &mkp MB1>;
         };
     };
 
@@ -127,5 +191,8 @@
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
         };
+
+        extra1 { status = "reserved"; };
+        extra2 { status = "reserved"; };
     };
 };
