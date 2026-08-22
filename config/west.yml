@@ -2,30 +2,44 @@ manifest:
   remotes:
     - name: cormoran
       url-base: https://github.com/cormoran
-    # 既存のリモートはそのまま維持
+
   projects:
     # ZMK: DYA Studio 用カスタム RPC サブシステム付き cormoran fork
+    # v0.3-branch+dya の先端 (2026-05-04)
+    # "Support mouse keymap" が入った状態
     - name: zmk
       remote: cormoran
-      revision: v0.3-branch+dya
+      revision: 4493783ef88ce2e653bf8217c92ee17140df71e3
       import: app/west.yml
 
+    # PMW3610 ドライバ
+    # v0.4 移行 (2026-05-01) の直前 = 2025-05-24
     - name: zmk-pmw3610-driver
       remote: cormoran
-      revision: main
+      revision: 274c92bec8a0e98499ceff653b8b9bd6486effbe
 
-    # DYA Studio モジュール（すべて cormoran リポジトリ）
+    # --- DYA Studio モジュール ---
+
+    # v0.4 移行 (2026-05-01) の直前 = 2026-02-07
     - name: zmk-module-ble-management
       remote: cormoran
-      revision: main
+      revision: 851661cd21f2aded8ec649da86e01a207dc4b973
+
+    # v0.4 移行なし。main の先端 (2026-02-24) をそのまま固定
     - name: zmk-module-battery-history
       remote: cormoran
-      revision: main
+      revision: 307755dd2ad4d320e14de162e8e5ef018f29d929
+
+    # v0.4 移行なし。以降の変更は CI / Web UI のみなので 2026-02-11 に固定
     - name: zmk-module-settings-rpc
       remote: cormoran
-      revision: main
+      revision: ad1c995cf910ca989ecd6352a1d0b41ccb18362c
+
+    # v0.4 移行 (2026-05-01) の直前 = 2026-02-24
+    # "Add behavior metadata for ZMK Studio" が入った状態
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: main
+      revision: dbf92f764de8b6ffd60bf5850514302875fe2570
+
   self:
     path: config
