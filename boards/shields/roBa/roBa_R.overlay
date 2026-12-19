@@ -75,3 +75,13 @@
         y-input-code = <INPUT_REL_Y>;
     };
 };
+
+// オートマウス: トラックボールを動かすとMOUSE層(4)に一時的に切り替える。
+// main ブランチの automouse-layer 相当。DYA Studio で保存した設定があればそちらが優先される。
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <4>;
+    temp-layer-activation-delay-ms = <100>;
+    temp-layer-deactivation-delay-ms = <500>;
+};
+
