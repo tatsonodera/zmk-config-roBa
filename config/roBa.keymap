@@ -13,6 +13,8 @@
  *   - , + . のENTERコンボは削除。
  *   - SPACE長押しでFunction層(Cornixと同じ)。Nav層の右手に矢印 U:↑ H:← J:↓ K:→ (Cornixと同じ)。
  *   - Function層のF1〜F10を数字レイヤーの1〜0と同じ位置(Q〜P)に揃えた。F11/F12はL・;の位置。
+ *   - 左親指: MO1(記号)タップ=無変換(IMEオフ) / MO4(Nav)タップ=変換(IMEオン)。長押しは従来どおりレイヤー。
+ *     Windowsは Microsoft IME で 無変換=IME-オフ、変換=IME-オン に設定する。Q長押しの半角/全角も残す。
  *   - スクロールは O+P の同時押し(押さえている間 Scroll層)。判定を緩め、文字入力中は発動しないようにした。
  *   - bootloaderはFunction層の / の位置へ移動(SPACE長押し中にSPACE位置を押す事故を避けるため)。
  *
@@ -90,6 +92,19 @@
             quick-tap-ms = <0>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
+        };
+
+        // 親指のレイヤーキー用: タップでIMEオン/オフ、長押しでレイヤー。
+        // hold-preferred: 押している間に別のキーが押されたら即レイヤー扱い
+        // (MO1+1 を素早く打っても無変換が出ないように)。
+        lt_ime: layer_tap_ime {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Layer-Tap (IME)";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            flavor = "hold-preferred";
+            bindings = <&mo>, <&kp>;
         };
 
         // Z長押しSHIFT専用。tap-preferredだとSHIFT+文字を速く打つと200ms待たされるため、
@@ -173,7 +188,7 @@
 &ht GRAVE Q     &kp W           &kp E           &kp R           &kp T             &kp Y           &kp U           &kp I           &kp O           &ht DEL P
 &ht TAB A       &kp S           &kp D           &kp F           &kp G           &none             &kp DEL         &kp H           &kp J           &kp K           &kp L           &kp ENTER
 &hs LSHFT Z     &kp X           &kp C           &kp V           &kp B           &alt_tab          &none           &kp N           &kp M           &kp COMMA       &kp DOT         &hs RSHFT FSLH
-&kp LCTRL       &kp LGUI        &kp LALT        &mo SYMBOLS     &mo NAV         &lt FUNCTION SPACE   &kp BSPC        &mo SHIFT_SYMBOLS &mo FUNCTION
+&kp LCTRL       &kp LGUI        &kp LALT        &lt_ime SYMBOLS INT5 &lt_ime NAV INT4 &lt FUNCTION SPACE   &kp BSPC        &mo SHIFT_SYMBOLS &mo FUNCTION
             >;
             sensor-bindings = <&vscroll_encoder>;
         };
