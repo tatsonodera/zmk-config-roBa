@@ -85,12 +85,17 @@
 
         // 文字キー長押しで別キーを送る汎用ホールドタップ(小指外側列が無い分の代替)
         // 使い方: &ht <長押し時のキーコード> <タップ時のキーコード>
+        // Q/A/P などの長押しキー用。
+        // require-prior-idle-ms: 直前150ms以内に他のキーを打っていたら即タップ確定
+        //   (文章を打っている最中は待たずにすぐ文字が出る)。
+        // balanced: 押している間に次のキーを押して離したら長押し扱い(ロールしても誤爆しにくい)。
         ht: hold_tap_custom {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            quick-tap-ms = <0>;
-            flavor = "tap-preferred";
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
             bindings = <&kp>, <&kp>;
         };
 
